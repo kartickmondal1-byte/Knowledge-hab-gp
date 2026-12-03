@@ -1,131 +1,99 @@
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Knowledge Hub GP - Your destination for knowledge, facts, jobs, technology and learning.">
 <title>Knowledge Hub GP</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#080d19;color:#f5f7ff}
+:root{--blue:#00c8ff;--purple:#8065ff;--card:#131d30}
+header{
+position:sticky;top:0;z-index:10;
+background:rgba(8,13,25,.94);
+backdrop-filter:blur(15px);
+border-bottom:1px solid #25334c;
+padding:17px 6%;
+display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:15px
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f2f5fa;
-  color: #222;
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#dbe4f5;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--blue)}
+.hero{
+padding:65px 7%;
+background:radial-gradient(ellipse at 80% 20%,#263b75,transparent 45%),
+linear-gradient(120deg,#101b35,#101126);
+display:grid;grid-template-columns:1fr 1fr;
+align-items:center;gap:35px
 }
-
-header {
-  background: #123c69;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
+.tag{color:var(--blue);letter-spacing:3px;font-size:12px}
+.hero h1{font-size:clamp(35px,5vw,65px);line-height:1.1;margin:20px 0}
+.hero h1 span{color:var(--blue)}
+.hero p{color:#b8c5dd;line-height:1.9;max-width:500px}
+.hero img{width:100%;border-radius:22px;border:1px solid #45577b;box-shadow:0 15px 60px #0008}
+.btn{
+display:inline-block;margin-top:25px;
+background:linear-gradient(90deg,#00bde9,#7565ff);
+padding:13px 25px;border-radius:30px;
+color:white;text-decoration:none;font-weight:bold
 }
-
-header h1 {
-  font-size: 28px;
+.search{padding:25px 7%;background:#0d1527;text-align:center}
+.search input{
+width:min(650px,100%);padding:16px 20px;
+border:1px solid #334866;border-radius:30px;
+background:#18243b;color:white;font-size:15px;outline:none
 }
-
-header p {
-  margin-top: 8px;
+section{padding:65px 7%}
+.heading{text-align:center;margin-bottom:38px}
+.heading small{color:var(--blue);letter-spacing:3px}
+.heading h2{font-size:32px;margin-top:10px}
+.heading p{color:#98a8c2;margin-top:10px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px
 }
-
-nav {
-  background: #092747;
-  padding: 14px;
-  text-align: center;
+.card{
+background:linear-gradient(145deg,#192640,#101a2d);
+padding:28px;border:1px solid #283a58;
+border-radius:18px;transition:.3s;
+min-height:185px
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 10px;
-  font-weight: bold;
+.card:hover{transform:translateY(-7px);border-color:var(--blue)}
+.icon{font-size:32px;margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:12px}
+.card p{color:#aab8ce;font-size:14px;line-height:1.7}
+.card a{display:inline-block;color:var(--blue);text-decoration:none;margin-top:15px;font-size:13px}
+.feature{
+background:linear-gradient(120deg,#19294a,#211b45);
+border-radius:22px;padding:45px 25px;text-align:center
 }
-
-.hero {
-  padding: 40px 20px;
-  text-align: center;
-  background: white;
+.feature h2{font-size:30px;margin-bottom:12px}
+.feature p{color:#bdc8dd;line-height:1.8}
+.creator{text-align:center;background:#0d1527}
+.creator h2{color:var(--blue);margin-bottom:12px}
+.creator p{color:#aab8ce;line-height:2}
+.social a{
+display:inline-block;margin:18px 7px 0;
+padding:12px 20px;border:1px solid #465b7e;
+border-radius:25px;color:white;text-decoration:none
 }
-
-.hero h2 {
-  color: #123c69;
-  margin-bottom: 12px;
-}
-
-.search {
-  margin-top: 20px;
-  padding: 12px;
-  width: 90%;
-  max-width: 400px;
-  border: 1px solid #aaa;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-.container {
-  padding: 25px 15px;
-  max-width: 1000px;
-  margin: auto;
-}
-
-.container h2 {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #123c69;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #0001;
-  text-align: center;
-}
-
-.card h3 {
-  color: #123c69;
-  margin-bottom: 10px;
-}
-
-.card p {
-  line-height: 1.6;
-}
-
-.card button {
-  margin-top: 15px;
-  padding: 10px 18px;
-  background: #1674d1;
-  color: white;
-  border: none;
-  border-radius: 6px;
-}
-
-.about {
-  background: white;
-  padding: 30px 20px;
-  margin-top: 25px;
-  text-align: center;
-  line-height: 1.8;
-}
-
-footer {
-  background: #092747;
-  color: white;
-  text-align: center;
-  padding: 22px;
-  margin-top: 25px;
+footer{text-align:center;padding:30px 15px;background:#050914;color:#8795ad}
+footer strong{color:var(--blue)}
+@media(max-width:700px){
+.hero{grid-template-columns:1fr;padding:45px 6%}
+.hero img{max-width:100%}
+nav{gap:13px}
+nav a{font-size:12px}
+section{padding:48px 6%}
+.heading h2{font-size:26px}
 }
 </style>
 </head>
@@ -133,100 +101,136 @@ footer {
 <body>
 
 <header>
-  <h1>Knowledge Hub GP</h1>
-  <p>জ্ঞান অর্জন করুন, নিজেকে এগিয়ে নিয়ে যান</p>
+<div class="logo">Knowledge <span>Hub GP</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#topics">Topics</a>
+<a href="#latest">Latest</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<nav>
-  <a href="#home">হোম</a>
-  <a href="#topics">বিষয়সমূহ</a>
-  <a href="#about">আমাদের সম্পর্কে</a>
-</nav>
+<div class="hero" id="home">
+<div>
+<div class="tag">LEARN • EXPLORE • GROW</div>
+<h1>Your World of <span>Knowledge</span></h1>
+<p>
+Welcome to Knowledge Hub GP.
+Explore interesting facts, education, career opportunities,
+technology, health and much more.
+One platform. Endless knowledge.
+</p>
+<a class="btn" href="#topics">Explore Now →</a>
+</div>
 
-<section class="hero" id="home">
-  <h2>স্বাগতম Knowledge Hub GP-তে</h2>
-  <p>নতুন কিছু জানুন, শিখুন এবং অন্যদের শেখান।</p>
+<img src="knowledge-hub-gp-banner.png" alt="Knowledge Hub GP">
+</div>
 
-  <input
-    class="search"
-    id="searchBox"
-    type="text"
-    placeholder="আপনার পছন্দের বিষয় খুঁজুন..."
-    oninput="searchTopics()"
-  >
+<div class="search">
+<input type="search" id="searchBox"
+placeholder="Search topics..." oninput="searchTopics()">
+</div>
+
+<section id="topics">
+<div class="heading">
+<small>DISCOVER MORE</small>
+<h2>Explore Categories</h2>
+<p>Knowledge for everyone, everywhere.</p>
+</div>
+
+<div class="grid" id="categoryGrid">
+
+<div class="card">
+<div class="icon">🌍</div>
+<h3>Interesting Facts</h3>
+<p>Amazing facts about the world, science and nature.</p>
+<a href="#latest">Explore →</a>
+</div>
+
+<div class="card">
+<div class="icon">🎓</div>
+<h3>Education</h3>
+<p>Learning resources and educational information.</p>
+<a href="#latest">Explore →</a>
+</div>
+
+<div class="card">
+<div class="icon">💼</div>
+<h3>Jobs & Career</h3>
+<p>Job updates, career guidance and opportunities.</p>
+<a href="#latest">Explore →</a>
+</div>
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>Technology</h3>
+<p>Digital knowledge, mobile tips and technology.</p>
+<a href="#latest">Explore →</a>
+</div>
+
+<div class="card">
+<div class="icon">❤️</div>
+<h3>Health & Fitness</h3>
+<p>General health, fitness and wellness information.</p>
+<a href="#latest">Explore →</a>
+</div>
+
+<div class="card">
+<div class="icon">🎮</div>
+<h3>Games & Entertainment</h3>
+<p>Games, entertainment and interesting activities.</p>
+<a href="#latest">Explore →</a>
+</div>
+
+</div>
 </section>
 
-<section class="container" id="topics">
-  <h2>আমাদের বিষয়সমূহ</h2>
-
-  <div class="cards" id="cardList">
-
-    <div class="card">
-      <h3>সাধারণ জ্ঞান</h3>
-      <p>দেশ-বিদেশের গুরুত্বপূর্ণ তথ্য ও নতুন নতুন বিষয় জানুন।</p>
-      <button onclick="showInfo('সাধারণ জ্ঞান')">আরও জানুন</button>
-    </div>
-
-    <div class="card">
-      <h3>শিক্ষা</h3>
-      <p>শিক্ষামূলক তথ্য, পড়াশোনা ও জ্ঞান বৃদ্ধি করুন।</p>
-      <button onclick="showInfo('শিক্ষা')">আরও জানুন</button>
-    </div>
-
-    <div class="card">
-      <h3>চাকরির খবর</h3>
-      <p>সরকারি ও বেসরকারি চাকরির তথ্য জানুন।</p>
-      <button onclick="showInfo('চাকরির খবর')">আরও জানুন</button>
-    </div>
-
-    <div class="card">
-      <h3>প্রযুক্তি</h3>
-      <p>মোবাইল, কম্পিউটার ও নতুন প্রযুক্তি সম্পর্কে জানুন।</p>
-      <button onclick="showInfo('প্রযুক্তি')">আরও জানুন</button>
-    </div>
-
-    <div class="card">
-      <h3>সরকারি প্রকল্প</h3>
-      <p>সরকারি প্রকল্প ও বিভিন্ন পরিষেবা সম্পর্কে জানুন।</p>
-      <button onclick="showInfo('সরকারি প্রকল্প')">আরও জানুন</button>
-    </div>
-
-    <div class="card">
-      <h3>ইতিহাস</h3>
-      <p>ভারত ও বিশ্বের ইতিহাস সম্পর্কে জানুন।</p>
-      <button onclick="showInfo('ইতিহাস')">আরও জানুন</button>
-    </div>
-
-  </div>
+<section id="latest">
+<div class="feature">
+<h2>Knowledge Starts Here.</h2>
+<p>
+Discover something new every day.
+Our mission is to make useful information
+simple, accessible and understandable for everyone.
+</p>
+</div>
 </section>
 
-<section class="about" id="about">
-  <h2>আমাদের সম্পর্কে</h2>
-  <p>
-    Knowledge Hub GP একটি তথ্য ও জ্ঞানভিত্তিক ওয়েবসাইট।
-    এখানে শিক্ষা, সাধারণ জ্ঞান, চাকরি, প্রযুক্তি এবং
-    বিভিন্ন গুরুত্বপূর্ণ তথ্য সহজ বাংলায় তুলে ধরা হবে।
-  </p>
+<section class="creator" id="about">
+<h2>Meet The Creator</h2>
+<h3>Kartick Mondal (Akkie)</h3>
+<p>
+Founder & Creator of Knowledge Hub GP<br>
+Gangnapur, Ranaghat, Nadia, West Bengal, India.
+</p>
+<div class="social">
+<a href="https://www.facebook.com/">Facebook</a>
+<a href="https://www.instagram.com/akkie_2k_/">Instagram</a>
+</div>
+</section>
+
+<section id="contact" style="text-align:center">
+<div class="heading">
+<small>STAY CONNECTED</small>
+<h2>Thank You For Visiting!</h2>
+<p>Learn More • Explore More • Grow More</p>
+</div>
 </section>
 
 <footer>
-  <p>© 2026 Knowledge Hub GP</p>
-  <p>সবার জন্য জ্ঞান, সবার জন্য শিক্ষা।</p>
+<p>© 2026 <strong>Knowledge Hub GP</strong></p>
+<p>Created with passion by Kartick Mondal (Akkie)</p>
+<p>All Rights Reserved.</p>
 </footer>
 
 <script>
-function showInfo(topic) {
-  alert(topic + " বিভাগে নতুন তথ্য শীঘ্রই প্রকাশ করা হবে।");
-}
-
-function searchTopics() {
-  let input = document.getElementById("searchBox").value.toLowerCase();
-  let cards = document.querySelectorAll(".card");
-
-  cards.forEach(function(card) {
-    let text = card.innerText.toLowerCase();
-    card.style.display = text.includes(input) ? "block" : "none";
-  });
+function searchTopics(){
+let value=document.getElementById("searchBox").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+cards.forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+});
 }
 </script>
 
